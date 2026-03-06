@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="author" content="Wanderley Lopes Batista">    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">    
+    
+    <title>Agendamentos - Pet Shop</title>
+    <link rel="stylesheet" href="css/estilo_petshop.css">
+    <script src="js/petshop.js"></script>
+
+</head>
+<body>
+
+    <h2>AGENDAMENTOS</h2>
+
+    <ul class="menu">
+        <li><a href="conteudo.html" target="principal">PÁGINA INICIAL</a></li>
+        <li><a href="agendamentos.html" target="principal">AGENDAMENTOS</a></li>
+        <li><a href="index.html" target="_top" class="btn-sair">SAIR</a></li>
+    </ul>
+
+    <fieldset>
+        <legend><strong>DADOS DO AGENDAMENTO</strong></legend>
+
+        <form onsubmit="cadastrarAgendamento(); return false;">
+
+            <label><strong>Nome do Animal:</strong></label><br>
+            <input type="text" id="nome" style="width: 98%; padding: 10px;" required><br><br>
+
+            <label><strong>Espécie:</strong></label><br>
+            <select id="especie">
+                <option>Cachorro</option>
+                <option>Gato</option>
+                <option>Pássaro</option>
+                <option>Coelho</option>
+                <option>Hamster</option>
+                <option>Tartaruga</option>
+                <option>Peixe</option>
+                <option>Porquinho-da-Índia</option>
+                <option>Outro</option>
+            </select><br><br>
+
+            <label><strong>Sexo:</strong></label><br>
+            <input type="radio" name="sexo" value="Macho"> Macho
+            <input type="radio" name="sexo" value="Fêmea"> Fêmea<br><br>
+
+            <label><strong>Serviço:</strong></label><br>
+            <select id="servico" onchange="atualizarValor()">
+                <option value="Banho" data-valor="50.00">Banho - R$ 50,00</option>
+                <option value="Tosa" data-valor="40.00">Tosa - R$ 40,00</option>
+                <option value="Banho e Tosa" data-valor="80.00">Banho e Tosa - R$ 80,00</option>
+                <option value="Consulta Veterinária" data-valor="120.00">Consulta Veterinária - R$ 120,00</option>
+                <option value="Vacinação" data-valor="90.00">Vacinação - R$ 90,00</option>
+                <option value="Hospedagem" data-valor="150.00">Hospedagem (diária) - R$ 150,00</option>
+            </select><br><br>
+
+            <label><strong>Valor do Serviço:</strong></label><br>
+            <input type="text" id="valor" style="width: 200px; padding: 10px;" readonly value="R$ 50,00"><br><br>
+            
+            <div class="data-horario-container">
+                <div class="campo-data">
+                    <label><strong>Data:</strong></label><br>
+                    <input type="date" id="data" required>
+                </div>
+                
+                <div class="campo-horario">
+                    <label><strong>Horário:</strong></label><br>
+                    <select id="horario" required>
+                        <option value="">Selecione um horário</option>
+                        <option value="08:00">08:00</option>
+                        <option value="09:00">09:00</option>
+                        <option value="10:00">10:00</option>
+                        <option value="11:00">11:00</option>
+                        <option value="14:00">14:00</option>
+                        <option value="15:00">15:00</option>
+                        <option value="16:00">16:00</option>
+                        <option value="17:00">17:00</option>
+                    </select>
+                </div>
+            </div><br>
+
+            <input type="submit" value="AGENDAR" class="btn-agendar">
+        </form>
+    </fieldset>
+
+    <div id="resultado" style="margin-top: 20px; min-height: 50px;"></div>
+	
+<!-- Rodapé da página -->
+  <footer id="rodape">
+    <!-- Texto de direitos autorais -->
+    <p>© 2026 - Portal Pet Shop | Desenvolvido para fins educacionais</p>
+  </footer>	
+
+<script>
+// Verificar se está logado
+if (localStorage.getItem("logado") !== "sim") {
+    alert("Você precisa fazer login para acessar os agendamentos!");
+    window.top.location.href = "login.html";
+}
+
+function atualizarValor() {
+    let select = document.getElementById("servico");
+    let valor = select.options[select.selectedIndex].getAttribute("data-valor");
+    document.getElementById("valor").value = "R$ " + valor.replace(".", ",");
+}
+</script>
+
+</body>
+</html>

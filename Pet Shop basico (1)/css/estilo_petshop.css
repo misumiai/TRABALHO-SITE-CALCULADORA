@@ -1,0 +1,533 @@
+/* ============================= */
+/* CONFIGURAÇÕES GERAIS          */
+/* ============================= */
+
+body {
+    background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 18px;
+    margin: 0;
+    padding: 20px;
+    min-height: 100vh;
+}
+
+/* ============================= */
+/* TÍTULO PRINCIPAL (H2)         */
+/* ============================= */
+
+h2 {
+    background: linear-gradient(135deg, #1565C0 0%, #0D47A1 100%);
+    color: white;
+    text-align: center;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(21, 101, 192, 0.3);
+    margin-bottom: 20px;
+}
+
+/* ============================= */
+/* MENU DE NAVEGAÇÃO             */
+/* ============================= */
+
+ul.menu {
+    background: linear-gradient(135deg, #2E7D32 0%, #1B5E20 100%);
+    padding: 18px 20px;
+    list-style: none;
+    text-align: left;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 15px rgba(46, 125, 50, 0.3);
+}
+
+ul.menu li {
+    display: inline;
+    margin-right: 30px;
+}
+
+ul.menu li a {
+    color: #E8F5E9;
+    text-decoration: none;
+    text-transform: uppercase;
+    font-weight: bold;
+    font-size: 16px;
+    padding: 8px 15px;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+}
+
+ul.menu li a:hover {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+}
+
+ul.menu li a.btn-sair {
+    background: #c62828;
+    color: white;
+}
+
+ul.menu li a.btn-sair:hover {
+    background: #e53935;
+}
+
+/* ============================= */
+/* BOTÕES DE AUTENTICAÇÃO        */
+/* ============================= */
+
+.auth-buttons {
+    text-align: center;
+    margin: 25px 0;
+}
+
+.btn-auth {
+    display: inline-block;
+    padding: 15px 35px;
+    margin: 0 10px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 18px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.btn-login {
+    background: linear-gradient(135deg, #1565C0 0%, #0D47A1 100%);
+    color: white;
+}
+
+.btn-login:hover {
+    background: linear-gradient(135deg, #1976D2 0%, #1565C0 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(21, 101, 192, 0.4);
+}
+
+.btn-cadastro {
+    background: linear-gradient(135deg, #2E7D32 0%, #1B5E20 100%);
+    color: white;
+}
+
+.btn-cadastro:hover {
+    background: linear-gradient(135deg, #388E3C 0%, #2E7D32 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(46, 125, 50, 0.4);
+}
+
+/* ============================= */
+/* PÁGINA DE LOGIN/CADASTRO      */
+/* ============================= */
+
+body.auth-page {
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #1a237e 0%, #0d47a1 50%, #01579b 100%);
+}
+
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.popup {
+    background: white;
+    padding: 40px;
+    border-radius: 16px;
+    width: 320px;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+}
+
+.popup h1 {
+    margin-bottom: 25px;
+    color: #1565C0;
+    font-size: 28px;
+}
+
+.popup input {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    outline: none;
+    font-size: 16px;
+    box-sizing: border-box;
+    transition: border-color 0.3s ease;
+}
+
+.popup input:focus {
+    border-color: #1565C0;
+}
+
+.popup button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-weight: bold;
+    font-size: 18px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-entrar {
+    background: linear-gradient(135deg, #1565C0 0%, #0D47A1 100%);
+}
+
+.btn-entrar:hover {
+    background: linear-gradient(135deg, #1976D2 0%, #1565C0 100%);
+    transform: translateY(-2px);
+}
+
+.btn-cadastrar {
+    background: linear-gradient(135deg, #2E7D32 0%, #1B5E20 100%);
+}
+
+.btn-cadastrar:hover {
+    background: linear-gradient(135deg, #388E3C 0%, #2E7D32 100%);
+    transform: translateY(-2px);
+}
+
+#msg {
+    margin-top: 15px;
+    color: #d32f2f;
+    font-size: 14px;
+}
+
+.auth-links {
+    margin-top: 20px;
+}
+
+.auth-links a {
+    display: block;
+    margin: 10px 0;
+    color: #1565C0;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.auth-links a:hover {
+    text-decoration: underline;
+}
+
+/* ============================= */
+/* FIELDSET E FORMULÁRIOS        */
+/* ============================= */
+
+fieldset {
+    border: 3px solid #1565C0;
+    border-radius: 15px;
+    background: white;
+    padding: 30px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+}
+
+legend {
+    font-weight: bold;
+    padding: 0 15px;
+    color: #1565C0;
+    font-size: 18px;
+}
+
+input#nome {
+    width: 95%;
+    padding: 12px;
+    font-size: 18px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    transition: border-color 0.3s ease;
+}
+
+input#nome:focus {
+    border-color: #1565C0;
+    outline: none;
+}
+
+select {
+    padding: 12px;
+    font-size: 16px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    background: white;
+    cursor: pointer;
+    min-width: 200px;
+}
+
+select:focus {
+    border-color: #1565C0;
+    outline: none;
+}
+
+input[type="date"] {
+    padding: 12px;
+    font-size: 16px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+}
+
+input[type="date"]:focus {
+    border-color: #1565C0;
+    outline: none;
+}
+
+/* Container para data e horário */
+.data-horario-container {
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+}
+
+.campo-data, .campo-horario {
+    flex: 1;
+}
+
+/* Botão de agendar */
+.btn-agendar {
+    padding: 15px 40px;
+    cursor: pointer;
+    background: linear-gradient(135deg, #2E7D32 0%, #1B5E20 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.btn-agendar:hover {
+    background: linear-gradient(135deg, #388E3C 0%, #2E7D32 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(46, 125, 50, 0.4);
+}
+
+/* ============================= */
+/* BANNER                        */
+/* ============================= */
+
+#banner {
+    width: 100%;
+    height: auto;
+    border-radius: 15px;
+    margin-bottom: 25px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+}
+
+/* ============================= */
+/* CAIXA DE CONTEÚDO             */
+/* ============================= */
+
+.content-box {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+}
+
+.content-box h3 {
+    color: #1565C0;
+    border-bottom: 3px solid #2E7D32;
+    padding-bottom: 10px;
+    margin-top: 25px;
+}
+
+.content-box p {
+    color: #424242;
+    line-height: 1.8;
+}
+
+.servicos-lista {
+    list-style: none;
+    padding: 0;
+}
+
+.servicos-lista li {
+    padding: 10px 15px;
+    margin: 8px 0;
+    background: linear-gradient(135deg, #E8F5E9 0%, #C8E6C9 100%);
+    border-radius: 8px;
+    border-left: 4px solid #2E7D32;
+}
+
+/* ============================= */
+/* TABELA DE HORÁRIO             */
+/* ============================= */
+
+table.tabela-horario {
+    margin: 30px auto;
+    border-collapse: collapse;
+    width: 90%;
+    font-family: Arial, sans-serif;
+    font-size: 18px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+    background-color: #ffffff;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+table.tabela-horario th {
+    background: linear-gradient(135deg, #1565C0 0%, #0D47A1 100%);
+    color: white;
+    padding: 16px;
+    text-align: center;
+}
+
+table.tabela-horario td {
+    padding: 14px;
+    text-align: center;
+    border: 1px solid #e0e0e0;
+}
+
+table.tabela-horario tr:nth-child(even) {
+    background-color: #E3F2FD;
+}
+
+table.tabela-horario tr:hover {
+    background-color: #BBDEFB;
+}
+
+/* ============================= */
+/* RODAPÉ                        */
+/* ============================= */
+
+#rodape {
+    text-align: center;
+    margin-top: 40px;
+    padding: 20px;
+    background: linear-gradient(135deg, #1565C0 0%, #0D47A1 100%);
+    color: white;
+    border-radius: 10px;
+    font-size: 14px;
+}
+
+/* ============================= */
+/* COMPROVANTE                   */
+/* ============================= */
+
+.comprovante {
+    border: 3px solid #2E7D32;
+    padding: 30px;
+    margin-top: 25px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+}
+
+.titulo-comprovante {
+    color: #2E7D32;
+    margin-top: 0;
+    font-size: 24px;
+}
+
+.comprovante p {
+    font-size: 18px;
+    margin: 12px 0;
+    padding: 10px;
+    background: #f5f5f5;
+    border-radius: 5px;
+}
+
+.botao-imprimir {
+    margin-top: 20px;
+    padding: 15px 30px;
+    background: linear-gradient(135deg, #1565C0 0%, #0D47A1 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.botao-imprimir:hover {
+    background: linear-gradient(135deg, #1976D2 0%, #1565C0 100%);
+    transform: translateY(-2px);
+}
+
+/* ============================= */
+/* FORMULÁRIO DE CONTATO         */
+/* ============================= */
+
+form input[type="text"],
+form input[type="email"],
+form input[type="tel"] {
+    width: 300px;
+    padding: 12px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+form input:focus {
+    border-color: #1565C0;
+    outline: none;
+}
+
+form textarea {
+    padding: 12px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 16px;
+    resize: vertical;
+}
+
+form textarea:focus {
+    border-color: #1565C0;
+    outline: none;
+}
+
+form button {
+    padding: 14px 30px;
+    background: linear-gradient(135deg, #2E7D32 0%, #1B5E20 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+form button:hover {
+    background: linear-gradient(135deg, #388E3C 0%, #2E7D32 100%);
+    transform: translateY(-2px);
+}
+
+/* ============================= */
+/* RESPONSIVIDADE                */
+/* ============================= */
+
+@media (max-width: 768px) {
+    .data-horario-container {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .auth-buttons {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .btn-auth {
+        margin: 10px 0;
+        width: 80%;
+        text-align: center;
+    }
+    
+    ul.menu li {
+        display: block;
+        margin: 10px 0;
+    }
+    
+    table.tabela-horario {
+        font-size: 14px;
+    }
+}

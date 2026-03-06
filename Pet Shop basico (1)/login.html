@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login - Pet Shop</title>
+<link rel="stylesheet" href="css/estilo_petshop.css">
+</head>
+
+<body class="auth-page">
+
+<div class="overlay">
+    <div class="popup">
+
+        <h1>🔐 Login</h1>
+
+        <input type="text" id="usuario" placeholder="Usuário">
+        <input type="password" id="senha" placeholder="Senha">
+
+        <button onclick="entrar()" class="btn-entrar">Entrar</button>
+
+        <h3 id="msg"></h3>
+
+        <div class="auth-links">
+            <a href="cadastro_senha.html">Não tem conta? Cadastre-se</a>
+            <a href="index.html">← Voltar para o site</a>
+        </div>
+
+    </div>
+</div>
+
+<script>
+
+function entrar() {
+
+    let user = document.getElementById("usuario").value.trim();
+    let pass = document.getElementById("senha").value.trim();
+
+    let userSalvo = localStorage.getItem("usuario");
+    let passSalva = localStorage.getItem("senha");
+
+    if (user === userSalvo && pass === passSalva) {
+
+        localStorage.setItem("logado", "sim");
+
+        window.location.href = "sistema.html";
+
+    } else {
+        document.getElementById("msg").innerText = "Login inválido!";
+    }
+}
+
+</script>
+
+</body>
+</html>

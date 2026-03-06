@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cadastro - Pet Shop</title>
+<link rel="stylesheet" href="css/estilo_petshop.css">
+</head>
+
+<body class="auth-page">
+
+<div class="overlay">
+    <div class="popup">
+
+        <h1>📝 Cadastro</h1>
+
+        <input type="text" id="usuario" placeholder="Usuário">
+        <input type="password" id="senha" placeholder="Senha">
+
+        <button onclick="cadastrar()" class="btn-cadastrar">Cadastrar</button>
+
+        <h3 id="msg"></h3>
+
+        <div class="auth-links">
+            <a href="login.html">Já tem conta? Faça login</a>
+            <a href="index.html">← Voltar para o site</a>
+        </div>
+
+    </div>
+</div>
+
+<script>
+
+function cadastrar() {
+
+    let user = document.getElementById("usuario").value.trim();
+    let pass = document.getElementById("senha").value.trim();
+
+    if (user === "" || pass === "") {
+        document.getElementById("msg").style.color = "#ff5252";
+        document.getElementById("msg").innerText = "Preencha todos os campos!";
+        return;
+    }
+
+    localStorage.setItem("usuario", user);
+    localStorage.setItem("senha", pass);
+
+    document.getElementById("msg").style.color = "#4CAF50";
+    document.getElementById("msg").innerText = "Cadastro realizado com sucesso!";
+
+    // limpa campos
+    document.getElementById("usuario").value = "";
+    document.getElementById("senha").value = "";
+
+    // Redireciona para login após 1.5 segundos
+    setTimeout(function() {
+        window.location.href = "login.html";
+    }, 1500);
+}
+
+</script>
+
+</body>
+</html>

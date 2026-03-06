@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="author" content="Wanderley Lopes Batista">    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">    
+    
+    <title>Comprovante de Agendamento</title>
+    <link rel="stylesheet" href="css/estilo_petshop.css">
+</head>
+<body>
+
+    <h2>COMPROVANTE DE AGENDAMENTO</h2>
+
+    <ul class="menu">
+        <li><a href="conteudo.html" target="principal">PÁGINA INICIAL</a></li>
+        <li><a href="agendamentos.html" target="principal">NOVO AGENDAMENTO</a></li>
+    </ul>
+
+    <div class="comprovante">
+        <h3 class="titulo-comprovante">✅ Agendamento Confirmado!</h3>
+        
+        <p><strong>Nome do Pet:</strong> <span id="nomePet"></span></p>
+        <p><strong>Espécie:</strong> <span id="especiePet"></span></p>
+        <p><strong>Sexo:</strong> <span id="sexoPet"></span></p>
+        <p><strong>Serviço:</strong> <span id="servicoPet"></span></p>
+        <p><strong>Valor:</strong> <span id="valorPet"></span></p>
+        <p><strong>Data:</strong> <span id="dataPet"></span></p>
+        <p><strong>Horário:</strong> <span id="horarioPet"></span></p>
+
+        <button class="botao-imprimir" onclick="window.print()">🖨️ Imprimir Comprovante</button>
+    </div>
+
+    <footer id="rodape">
+        <p>© 2026 - Portal Pet Shop | Desenvolvido para fins educacionais</p>
+    </footer>
+
+<script>
+// Recuperar dados do localStorage e exibir
+document.getElementById("nomePet").textContent = localStorage.getItem("nomePet") || "---";
+document.getElementById("especiePet").textContent = localStorage.getItem("especiePet") || "---";
+document.getElementById("sexoPet").textContent = localStorage.getItem("sexoPet") || "---";
+document.getElementById("servicoPet").textContent = localStorage.getItem("servicoAgendado") || localStorage.getItem("listaServicos") || "---";
+document.getElementById("valorPet").textContent = localStorage.getItem("valorServico") || "---";
+
+// Formatar data
+let dataRaw = localStorage.getItem("dataAgendamento");
+if (dataRaw) {
+    let partes = dataRaw.split("-");
+    document.getElementById("dataPet").textContent = partes[2] + "/" + partes[1] + "/" + partes[0];
+} else {
+    document.getElementById("dataPet").textContent = "---";
+}
+
+document.getElementById("horarioPet").textContent = localStorage.getItem("horarioAgendamento") || "---";
+</script>
+
+</body>
+</html>
